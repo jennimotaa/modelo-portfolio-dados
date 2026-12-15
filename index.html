@@ -3,154 +3,1230 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfólio de Dados | Exemplo Ao Vivo</title>
+  <title>Portfólio de Análise de Dados | Modelo Interativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --border: rgba(148, 163, 184, 0.2);
+      --bg: #070d19;
+      --bg-elevated: #0e172a;
+      --card: rgba(17, 27, 46, 0.88);
+      --card-hover: rgba(24, 38, 65, 0.96);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #22d3ee;
+      --primary-2: #818cf8;
+      --accent-glow: rgba(34, 211, 238, 0.16);
+      --border: rgba(148, 163, 184, 0.16);
+      --success: #34d399;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.12), transparent 40%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
     .container {
-      max-width: 920px;
+      width: 100%;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 48px 20px 72px;
+      padding: 0 20px;
     }
 
-    header {
-      padding-bottom: 32px;
+    /* ================= NAVBAR RESPONSIVA ================= */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 13, 25, 0.78);
       border-bottom: 1px solid var(--border);
-      margin-bottom: 40px;
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 14px;
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
     }
 
-    h1 { font-size: 2.2rem; margin-bottom: 10px; }
-    h2 { font-size: 1.35rem; margin-bottom: 14px; color: var(--accent); }
-    p { color: var(--muted); margin-bottom: 12px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
 
-    .links a {
-      display: inline-block;
-      margin-right: 16px;
-      margin-top: 8px;
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 0 14px var(--primary);
+    }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    nav.nav-links a {
+      transition: color 0.2s ease;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    nav.nav-links a:hover {
       color: var(--text);
-      text-decoration: none;
-      border-bottom: 1px solid var(--accent);
-      padding-bottom: 2px;
-      font-weight: 500;
     }
 
-    section { margin-bottom: 44px; }
+    nav.nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      transition: width 0.25s ease;
+    }
 
-    .skills {
+    nav.nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #06101d !important;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(34, 211, 238, 0.28);
+    }
+
+    .burger {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 20px 24px;
+      background: rgba(10, 18, 34, 0.98);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      color: var(--muted);
+      padding: 8px 0;
+      font-size: 1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--text);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding: 68px 0 46px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
-    .skill-tag {
-      background: var(--surface);
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #050d18;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(34, 211, 238, 0.25);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      background: var(--card);
       border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(34, 211, 238, 0.5);
+      background: var(--card-hover);
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
       font-size: 0.9rem;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 20px;
-      margin-top: 16px;
+    .social-row a:hover {
+      color: var(--primary);
     }
 
-    .card {
-      background: var(--surface);
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      color: var(--success);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .kpi-box {
+      background: rgba(7, 13, 25, 0.65);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
+      padding: 14px;
     }
 
-    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
-    .metric { color: var(--accent); font-weight: 700; font-size: 0.95rem; margin: 10px 0; }
-    .card a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .kpi-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ================= SEÇÕES GERAIS ================= */
+    section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 540px;
+      font-size: 0.96rem;
+    }
+
+    /* ================= FILTROS & SLIDE DE PROJETOS ================= */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: rgba(34, 211, 238, 0.4);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #06101d;
+      border-color: transparent;
+    }
+
+    .carousel-shell {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .carousel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .slide-counter {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(7, 13, 25, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .featured-slide {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0.35; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .project-domain {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--accent-glow);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .featured-slide h3 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .featured-slide p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    .slide-highlight-box {
+      background: rgba(7, 13, 25, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .highlight-item {
+      margin-bottom: 14px;
+    }
+
+    .highlight-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .highlight-value {
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.3);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 28px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+    }
+
+    /* Grade de cards abaixo do slide */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.45);
+      background: var(--card-hover);
+    }
+
+    .project-card h4 {
+      font-size: 1.12rem;
+      margin: 8px 0 8px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.86rem;
+    }
+
+    .link-action {
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.86rem;
+    }
+
+    .link-action:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= SOBRE & PROCESSO ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .info-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .info-panel h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .info-panel p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .process-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .process-list li {
+      background: rgba(7, 13, 25, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .process-list strong {
+      color: var(--text);
+    }
+
+    /* ================= CONTATO / FOOTER ================= */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(129, 140, 248, 0.1));
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: var(--radius);
+      padding: 34px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 38px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    /* ================= MODAL DE DETALHES ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 660px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0d1628;
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-block {
+      margin-bottom: 16px;
+    }
+
+    .modal-block h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .modal-block p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ================= RESPONSIVIDADE ================= */
+    @media (max-width: 900px) {
+      .hero,
+      .featured-slide,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 44px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      nav.nav-links {
+        display: none;
+      }
+
+      .burger {
+        display: grid;
+        place-items: center;
+      }
+
+      .carousel-shell {
+        padding: 20px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- SEÇÃO 1: INFORMAÇÕES PESSOAIS -->
-    <header>
-      <span class="badge">Analista de Dados • Foco em Negócio</span>
-      <h1>Nome da Pessoa (Ex.: Camila Nogueira)</h1>
-      <p>Transformo bases brutas e dúvidas operacionais em análises claras, métricas confiáveis e recomendações acionáveis.</p>
-      <div class="links">
-        <a href="mailto:seuemail@exemplo.com">E-mail</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </header>
 
-    <!-- SEÇÃO 2: BIOGRAFIA (SOBRE MIM, EXPERIÊNCIA, COMPETÊNCIAS E PROCESSO) -->
-    <section>
-      <h2>Sobre Mim &amp; Como Trabalho</h2>
-      <p>
-        [Escrever com a turma: qual background traz, o que motiva na área de dados e como aborda um problema antes de abrir qualquer gráfico.]
-      </p>
-      <p>
-        <strong>Desafio &amp; processo:</strong> em vez de sair tirando conclusões apressadas, começo entendendo a regra de negócio, limpando inconsistências/nulos e validando o que os números realmente significam.
-      </p>
-      <div class="skills">
-        <span class="skill-tag">SQL</span>
-        <span class="skill-tag">Python (pandas)</span>
-        <span class="skill-tag">Excel / Planilhas</span>
-        <span class="skill-tag">Visualização de Dados</span>
-        <span class="skill-tag">Storytelling</span>
+  <!-- ================= MENU SUPERIOR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#topo" class="brand">
+        <span class="brand-dot"></span>
+        <span id="brandName">Nome do Aluno • Dados</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre &amp; Processo</a>
+        <a href="#contato" class="nav-cta">Contato</a>
+      </nav>
+
+      <button class="burger" id="burgerBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#projetos" class="mobile-link">Projetos</a>
+      <a href="#sobre" class="mobile-link">Sobre &amp; Processo</a>
+      <a href="#contato" class="mobile-link">Contato</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ================= HERO / INFORMAÇÕES PESSOAIS ================= -->
+    <section class="hero container">
+      <div>
+        <div class="pill">📊 Portfólio de Análise de Dados</div>
+        <h1 id="heroTitle">Olá, eu sou <span>[Seu Nome]</span>.<br>Transformo dados em decisões.</h1>
+        <p id="heroBio">
+          Analista de dados em formação/atuação com foco em transformar bases brutas e dúvidas de negócio em análises claras, métricas confiáveis e recomendações práticas.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projetos" class="btn-primary">Explorar Projetos →</a>
+          <a href="#contato" class="btn-secondary">Falar Comigo</a>
+        </div>
+
+        <div class="social-row" id="socialLinks">
+          <a href="https://github.com/seu-usuario" target="_blank" rel="noopener">GitHub</a>
+          <span>•</span>
+          <a href="https://linkedin.com/in/seu-usuario" target="_blank" rel="noopener">LinkedIn</a>
+          <span>•</span>
+          <a href="mailto:seu.email@exemplo.com">E-mail</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Resumo rápido">
+        <div class="hero-card-top">
+          <span class="mono">snapshot.analytics</span>
+          <span class="status-badge">Disponível para oportunidades</span>
+        </div>
+        <p style="font-size: 0.92rem; color: var(--muted);">
+          Cada projeto aqui reúne <strong>problema de negócio</strong>, <strong>tratamento de dados</strong>, <strong>análise</strong> e <strong>impacto</strong>.
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-num" id="kpiProjects">5+</div>
+            <div class="kpi-label">Projetos documentados</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">SQL • Python</div>
+            <div class="kpi-label">Principais ferramentas</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">BI &amp; Viz</div>
+            <div class="kpi-label">Comunicação visual</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">100%</div>
+            <div class="kpi-label">Foco em clareza</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ================= SLIDE + GRADE DE PROJETOS ================= -->
+    <section id="projetos" class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Exemplos de Trabalho</div>
+          <h2 class="section-title">Projetos em Destaque</h2>
+        </div>
+        <p class="section-sub">
+          Use o slide interativo, filtre por habilidade ou clique em qualquer projeto para ver o passo a passo e o link no GitHub.
+        </p>
+      </div>
+
+      <div class="filters" id="filterBar" role="group" aria-label="Filtrar projetos">
+        <button class="filter-btn active" data-filter="Todos">Todos</button>
+        <button class="filter-btn" data-filter="SQL">SQL</button>
+        <button class="filter-btn" data-filter="Python">Python</button>
+        <button class="filter-btn" data-filter="Dashboard">Dashboard</button>
+        <button class="filter-btn" data-filter="Limpeza & EDA">Limpeza &amp; EDA</button>
+      </div>
+
+      <!-- CARROSSEL / SLIDE -->
+      <div class="carousel-shell">
+        <div class="carousel-top">
+          <span class="slide-counter mono" id="slideCounter">Projeto 1 de 5</span>
+          <div class="carousel-controls">
+            <button class="icon-btn" id="prevSlideBtn" aria-label="Projeto anterior">‹</button>
+            <button class="icon-btn" id="nextSlideBtn" aria-label="Próximo projeto">›</button>
+          </div>
+        </div>
+
+        <div class="featured-slide" id="featuredSlide">
+          <!-- Renderizado via JavaScript -->
+        </div>
+
+        <div class="carousel-dots" id="carouselDots" aria-label="Indicadores de slide"></div>
+      </div>
+
+      <!-- TODOS OS CARDS ABAIXO -->
+      <div class="cards-grid" id="projectsGrid">
+        <!-- Renderizado via JavaScript -->
       </div>
     </section>
 
-    <!-- SEÇÃO 3: EXEMPLOS DE TRABALHO (PROJETOS) -->
-    <section>
-      <h2>Projetos em Destaque</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Projeto 1: [Título do Case]</h3>
-          <p><strong>Problema:</strong> [Qual dor de negócio existia?]</p>
-          <p><strong>Processo:</strong> [Limpeza, cruzamento de tabelas, análise e validação.]</p>
-          <p class="metric">Resultado: [Ex.: Identificou gargalo em X e reduziu Y%]</p>
-          <a href="#" target="_blank" rel="noopener">Ver análise completa →</a>
-        </article>
+    <!-- ================= BIOGRAFIA, COMPETÊNCIAS E PROCESSO ================= -->
+    <section id="sobre" class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Biografia &amp; Metodologia</div>
+          <h2 class="section-title">Como Eu Analiso Dados</h2>
+        </div>
+        <p class="section-sub">
+          Mais importante que decorar sintaxe é entender o contexto, lidar com dados imperfeitos e explicar o que importa.
+        </p>
+      </div>
 
-        <article class="card">
-          <h3>Projeto 2: [App / Dashboard Interativo]</h3>
-          <p><strong>Problema:</strong> [Como ajudar gestores a simularem cenários?]</p>
-          <p><strong>Processo:</strong> [Análise + protótipo interativo para exploração.]</p>
-          <p class="metric">Resultado: [Ex.: Consulta mais rápida e decisão padronizada]</p>
-          <a href="#" target="_blank" rel="noopener">Abrir aplicação →</a>
-        </article>
+      <div class="about-grid">
+        <div class="info-panel">
+          <h3>Sobre Mim &amp; Competências</h3>
+          <p id="aboutText">
+            [Escreva aqui sua história: de onde você vem, o que te atraiu na análise de dados e qual tipo de desafio você gosta de resolver.]
+          </p>
+          <p id="challengeText">
+            <strong>Maior desafio superado:</strong> lidar com bases incompletas, colunas inconsistentes e perguntas abertas — aprendendo a documentar premissas antes de gerar gráficos.
+          </p>
+          <div class="tags" id="skillsList" style="margin-top: 16px;">
+            <span class="tag">SQL</span>
+            <span class="tag">Python (pandas)</span>
+            <span class="tag">Excel / Planilhas</span>
+            <span class="tag">Power BI / Looker</span>
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">Storytelling com Dados</span>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3>Meu Processo em 4 Etapas</h3>
+          <ul class="process-list">
+            <li><strong>1. Entender a pergunta de negócio:</strong> qual decisão será tomada e qual métrica importa de verdade?</li>
+            <li><strong>2. Limpar e validar a base:</strong> tratar nulos, duplicidades, tipos incorretos e regras inconsistentes.</li>
+            <li><strong>3. Explorar e testar hipóteses:</strong> cruzar variáveis, segmentar públicos e evitar conclusões apressadas.</li>
+            <li><strong>4. Comunicar com clareza:</strong> destacar achados, limitações dos dados e próximos passos acionáveis.</li>
+          </ul>
+        </div>
       </div>
     </section>
+
+    <!-- ================= CONTATO ================= -->
+    <section id="contato" class="container">
+      <div class="contact-box">
+        <div>
+          <div class="section-tag">Vamos Conversar</div>
+          <h2 style="font-size: 1.65rem; margin-bottom: 6px;">Tem um desafio de dados ou vaga aberta?</h2>
+          <p style="color: var(--muted); max-width: 520px;">
+            Confira meus repositórios no GitHub ou entre em contato para trocar ideias sobre projetos e oportunidades.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="mailto:seu.email@exemplo.com" class="btn-primary">Enviar E-mail</a>
+          <a href="https://github.com/seu-usuario" target="_blank" rel="noopener" class="btn-secondary">Ver GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Feito com foco em clareza e dados • Hospedado no GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL DE DETALHES DO PROJETO ================= -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="project-domain" id="modalCategory">Categoria</span>
+          <h3 id="modalTitle" style="font-size: 1.4rem; margin-top: 4px;">Título do Projeto</h3>
+        </div>
+        <button class="close-btn" id="closeModalBtn" aria-label="Fechar janela">✕</button>
+      </div>
+
+      <div class="modal-block">
+        <h4>Problema de Negócio</h4>
+        <p id="modalProblem"></p>
+      </div>
+
+      <div class="modal-block">
+        <h4>Processo, Limpeza &amp; Análise</h4>
+        <p id="modalProcess"></p>
+      </div>
+
+      <div class="modal-block">
+        <h4>Principais Achados &amp; Resultado</h4>
+        <p id="modalImpact" style="color: var(--text); font-weight: 500;"></p>
+      </div>
+
+      <div class="tags" id="modalTools"></div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px;">
+        <a href="#" target="_blank" rel="noopener" class="btn-primary" id="modalRepoLink">Abrir no GitHub →</a>
+        <button class="btn-secondary" id="modalCloseSecondary">Voltar</button>
+      </div>
+    </div>
   </div>
+
+  <!-- ===================================================================== -->
+  <!-- ÁREA FÁCIL DE EDITAR: ADICIONE OU ATUALIZE SEUS PROJETOS DO GITHUB AQUI -->
+  <!-- ===================================================================== -->
+  <script>
+    const PROJECTS = [
+      {
+        id: 1,
+        title: "Análise de Vendas e Margem por Categoria",
+        category: "SQL",
+        filterGroup: ["SQL", "Limpeza & EDA"],
+        summary: "Investigação de queda de margem em pedidos promocionais e identificação de produtos com desconto excessivo.",
+        problem: "A área comercial percebeu aumento no faturamento, mas queda na margem líquida em determinadas categorias.",
+        process: "União de tabelas de pedidos, itens e custos via SQL; tratamento de valores nulos e devoluções; segmentação por canal e faixa de desconto.",
+        impact: "Identificou 3 categorias onde descontos acima de 25% corroíam a margem e sugeriu revisão de regras promocionais.",
+        tools: ["SQL", "Excel", "Análise de Margem"],
+        repoUrl: "https://github.com/seu-usuario/projeto-vendas-sql"
+      },
+      {
+        id: 2,
+        title: "Limpeza e Exploratória de Dados de Clientes",
+        category: "Python",
+        filterGroup: ["Python", "Limpeza & EDA"],
+        summary: "Padronização de base suja de clientes, tratamento de duplicidades e mapeamento de padrões de churn.",
+        problem: "Base de clientes apresentava formatos mistos de data, registros duplicados e campos vazios que distorciam relatórios.",
+        process: "Pipeline em Python com pandas para auditoria de nulos, remoção de duplicatas consistentes, padronização de categorias e análise exploratória.",
+        impact: "Base pronta para análises recorrentes e mapa claro dos perfis com maior risco de cancelamento.",
+        tools: ["Python", "pandas", "Limpeza de Dados"],
+        repoUrl: "https://github.com/seu-usuario/eda-clientes-python"
+      },
+      {
+        id: 3,
+        title: "Dashboard Executivo de Performance Operacional",
+        category: "Dashboard",
+        filterGroup: ["Dashboard", "SQL"],
+        summary: "Painel visual para acompanhar prazos, gargalos e volume de entregas de forma simples e objetiva.",
+        problem: "Gestores precisavam consolidar planilhas manuais toda semana para acompanhar atrasos operacionais.",
+        process: "Consulta estruturada para alimentar o painel, definição de KPIs principais e organização visual sem excesso de gráficos.",
+        impact: "Visualização rápida dos gargalos por etapa e redução do tempo gasto montando relatórios manuais.",
+        tools: ["Dashboard", "SQL", "KPIs"],
+        repoUrl: "https://github.com/seu-usuario/dashboard-operacional"
+      },
+      {
+        id: 4,
+        title: "Análise de Retenção e Cohort de Usuários",
+        category: "Python",
+        filterGroup: ["Python", "SQL", "Limpeza & EDA"],
+        summary: "Acompanhamento de retenção ao longo do tempo para descobrir onde os usuários abandonam a jornada.",
+        problem: "Não estava claro se a perda de usuários acontecia logo no primeiro acesso ou após algumas semanas de uso.",
+        process: "Cálculo de coortes por mês de entrada, comparação de retenção acumulada e revisão de métricas para evitar leituras enviesadas.",
+        impact: "Apontou a janela crítica de retenção inicial e orientou prioridades de onboarding.",
+        tools: ["Python", "Cohort", "Retenção"],
+        repoUrl: "https://github.com/seu-usuario/analise-cohort"
+      },
+      {
+        id: 5,
+        title: "Diagnóstico de Reclamações e Tempo de Resposta",
+        category: "Limpeza & EDA",
+        filterGroup: ["Limpeza & EDA", "Dashboard"],
+        summary: "Classificação de motivos de atendimento e análise de gargalos no tempo de resolução.",
+        problem: "Alto volume de chamados gerava filas longas, mas faltava clareza sobre quais temas puxavam o tempo médio de atendimento.",
+        process: "Limpeza de categorias textuais, análise de distribuição (mediana vs. média para evitar distorção por outliers) e priorização por impacto.",
+        impact: "Destacou os temas prioritários para automação/FAQ e recomendou foco nos gargalos de maior recorrência.",
+        tools: ["EDA", "Estatística Básica", "Storytelling"],
+        repoUrl: "https://github.com/seu-usuario/diagnostico-atendimento"
+      }
+    ];
+
+    // ================= ESTADO DA PÁGINA =================
+    let activeFilter = "Todos";
+    let currentIndex = 0;
+
+    const featuredSlideEl = document.getElementById("featuredSlide");
+    const projectsGridEl = document.getElementById("projectsGrid");
+    const slideCounterEl = document.getElementById("slideCounter");
+    const carouselDotsEl = document.getElementById("carouselDots");
+    const kpiProjectsEl = document.getElementById("kpiProjects");
+
+    function getFilteredProjects() {
+      if (activeFilter === "Todos") return PROJECTS;
+      return PROJECTS.filter(p => p.filterGroup.includes(activeFilter) || p.category === activeFilter);
+    }
+
+    function renderSlide() {
+      const list = getFilteredProjects();
+      if (!list.length) {
+        featuredSlideEl.innerHTML = `<p style="color: var(--muted);">Nenhum projeto encontrado para este filtro ainda.</p>`;
+        slideCounterEl.textContent = "0 de 0";
+        carouselDotsEl.innerHTML = "";
+        return;
+      }
+
+      if (currentIndex >= list.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = list.length - 1;
+
+      const project = list[currentIndex];
+      slideCounterEl.textContent = `Projeto ${currentIndex + 1} de ${list.length}`;
+
+      featuredSlideEl.innerHTML = `
+        <div>
+          <span class="project-domain">${project.category}</span>
+          <h3>${project.title}</h3>
+          <p>${project.summary}</p>
+          <div class="tags">
+            ${project.tools.map(tool => `<span class="tag">${tool}</span>`).join("")}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <button class="btn-primary" onclick="openModal(${project.id})">Ver Detalhes da Análise</button>
+            <a href="${project.repoUrl}" target="_blank" rel="noopener" class="btn-secondary">GitHub →</a>
+          </div>
+        </div>
+
+        <div class="slide-highlight-box">
+          <div class="highlight-item">
+            <div class="highlight-label">Problema</div>
+            <div class="highlight-value">${project.problem}</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-label">Processo</div>
+            <div class="highlight-value">${project.process}</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-label">Resultado / Aprendizado</div>
+            <div class="highlight-value" style="color: var(--success); font-weight: 600;">${project.impact}</div>
+          </div>
+        </div>
+      `;
+
+      carouselDotsEl.innerHTML = list.map((_, idx) => `
+        <button
+          class="dot ${idx === currentIndex ? "active" : ""}"
+          aria-label="Ir para projeto ${idx + 1}"
+          onclick="goToSlide(${idx})"
+        ></button>
+      `).join("");
+    }
+
+    function renderGrid() {
+      const list = getFilteredProjects();
+      projectsGridEl.innerHTML = list.map((project, idx) => `
+        <article class="project-card">
+          <div>
+            <span class="project-domain">${project.category}</span>
+            <h4>${project.title}</h4>
+            <p>${project.summary}</p>
+            <div class="tags" style="margin-bottom: 12px;">
+              ${project.tools.slice(0, 3).map(t => `<span class="tag">${t}</span>`).join("")}
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="link-action" onclick="goToSlide(${idx}); document.querySelector('.carousel-shell').scrollIntoView({behavior: 'smooth', block: 'center'});">
+              Destacar no slide
+            </button>
+            <button class="link-action" onclick="openModal(${project.id})">Detalhes →</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      renderSlide();
+    }
+
+    document.getElementById("prevSlideBtn").addEventListener("click", () => {
+      currentIndex -= 1;
+      renderSlide();
+    });
+
+    document.getElementById("nextSlideBtn").addEventListener("click", () => {
+      currentIndex += 1;
+      renderSlide();
+    });
+
+    // Filtros
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        currentIndex = 0;
+        renderSlide();
+        renderGrid();
+      });
+    });
+
+    // Modal
+    const modalBackdrop = document.getElementById("projectModal");
+    function openModal(id) {
+      const p = PROJECTS.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("modalCategory").textContent = p.category;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalProblem").textContent = p.problem;
+      document.getElementById("modalProcess").textContent = p.process;
+      document.getElementById("modalImpact").textContent = p.impact;
+      document.getElementById("modalTools").innerHTML = p.tools.map(t => `<span class="tag">${t}</span>`).join("");
+      document.getElementById("modalRepoLink").href = p.repoUrl;
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("modalCloseSecondary").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    // Menu mobile
+    const burgerBtn = document.getElementById("burgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    burgerBtn.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("open");
+      burgerBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        burgerBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Atualiza contador no KPI
+    kpiProjectsEl.textContent = `${PROJECTS.length}+`;
+
+    // Inicialização
+    renderSlide();
+    renderGrid();
+  </script>
 </body>
 </html>
