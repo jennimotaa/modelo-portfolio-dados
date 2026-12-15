@@ -41,10 +41,10 @@ Abaixo está o guia exato de onde mexer dentro do `index.html`. Use `Ctrl + F` (
 Procure por `<title>` logo no início do arquivo:
 
 ```html
-<title>Jenniffer Mota | Portfólio de Análise de Dados</title>
+<title>Carrie Mota | Portfólio de Análise de Dados</title>
 ```
 
-* **O que trocar:** substitua `Jenniffer Mota | Portfólio de Análise de Dados` pelo **Seu Nome | Portfólio de Análise de Dados**. É o texto que aparece na aba do navegador e nos favoritos.
+* **O que trocar:** substitua `Carrie Mota | Portfólio de Análise de Dados` pelo **Seu Nome | Portfólio de Análise de Dados**. É o texto que aparece na aba do navegador e nos favoritos.
 
 ---
 
@@ -53,10 +53,10 @@ Procure por `<!-- ================= MENU RESPONSIVO ================= -->` e loc
 
 ```html
 <span class="brand-dot"></span>
-<span>Jenniffer Mota • Dados</span>
+<span>Carrie Mota • Dados</span>
 ```
 
-* **O que trocar:** troque `Jenniffer Mota • Dados` pelo seu nome ou nome + área (ex.: `Lucas Ribeiro • Analytics`).
+* **O que trocar:** troque `Carrie Mota • Dados` pelo seu nome ou nome + área (ex.: `Lucas Ribeiro • Analytics`).
 
 ---
 
@@ -65,9 +65,9 @@ Procure por `<!-- ================= HERO ================= -->`. É o primeiro b
 
 1. **Título principal (`<h1>`):**
    ```html
-   <h1>Olá, eu sou <span>Jenniffer Mota</span>.<br>Clareza e dados que guiam decisões.</h1>
+   <h1>Olá, eu sou <span>Carrie Mota</span>.<br>Clareza e dados que guiam decisões.</h1>
    ```
-   * Troque `Jenniffer Mota` pelo seu nome e ajuste a frase se quiser reforçar o seu foco (ex.: `Dados limpos, insights claros e decisões seguras.`).
+   * Troque `Carrie Mota Mota` pelo seu nome e ajuste a frase se quiser reforçar o seu foco (ex.: `Dados limpos, insights claros e decisões seguras.`).
 
 2. **Parágrafo de apresentação (`<p>` logo abaixo do `<h1>`):**
    ```html
@@ -82,7 +82,7 @@ Procure por `<!-- ================= HERO ================= -->`. É o primeiro b
    <div class="social-row">
      <a href="https://github.com/jennimotaa" target="_blank" rel="noopener">GitHub</a>
      <span>•</span>
-     <a href="https://www.linkedin.com/in/jenniffermota" target="_blank" rel="noopener">LinkedIn</a>
+     <a href="https://www.linkedin.com/in/Carriemota" target="_blank" rel="noopener">LinkedIn</a>
      <span>•</span>
      <a href="mailto:[EDITAR:seu-email@exemplo.com]">E-mail</a>
    </div>
